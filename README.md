@@ -1,6 +1,6 @@
 # HR 内测部署
 
-API、简历解析 Worker、简历 Outbox Worker 和邮件处理器是独立进程。它们共用业务数据库、Redis 和投递会话数据库。API 可运行多个实例，同一邮箱只需运行一个邮件处理器。
+后端由 API 和五个后台进程组成。简历解析和候选人评分各有一个任务发布进程和一个消费进程，面试回信由单独的邮件进程处理。后端使用业务数据库、Redis 和投递会话数据库。API 可运行多个实例，同一邮箱只需运行一个邮件进程。
 
 ## 配置
 
@@ -35,8 +35,16 @@ API、简历解析 Worker、简历 Outbox Worker 和邮件处理器是独立进�
 1. 在后端目录执行 `uv run alembic upgrade head`。
 2. 新库先设置 `HR_SEED_ADMIN_EMAIL` 和 `HR_SEED_ADMIN_PASSWORD`，再执行 `uv run python -m scripts.bootstrap.init_data`。口令至少 12 位。需要初始 HR 时同时设置 `HR_SEED_HR_EMAIL`、`HR_SEED_HR_PASSWORD`。管理员登录后可分配 HR 管辖部门。
 3. 需要重置已有初始账户口令时，修改配置后执行 `uv run python -m scripts.bootstrap.init_data --rotate-existing`。重置前会校验邮箱和账户角色。
-4. 在 Windows 启动 API 使用 `uv run uvicorn main:app --loop asyncio:SelectorEventLoop --port 8000`；Linux 使用 `uv run uvicorn main:app --port 8000`。另开终端分别运行 `uv run python -m workers.resume.publisher_worker`、`uv run python -m workers.resume.parser_worker`、`uv run python -m workers.candidate.publisher_worker`、`uv run python -m workers.candidate.scorer_worker` 和 `uv run python -m workers.interview.reply_worker`，并由服务管理器在异常退出时重启这些进程。
+4. 启动 API。Windows 使用 `uv run uvicorn main:app --loop asyncio:SelectorEventLoop --port 8000`，Linux 使用 `uv run uvicorn main:app --port 8000`。在后端目录为下表中每个进程单独打开一个终端。部署时由服务管理器在进程异常退出时重启，邮件进程的退出码 78 表示需要先修正邮箱配置。
 5. 在前端目录执行 `npm ci` 后，开发环境运行 `npm run dev`，部署构建运行 `npm run build`。
+
+| 后台进程 | 启动命令 |
+| --- | --- |
+| 发布简历解析任务到 Kafka | `uv run python -m workers.resume.publisher_worker` |
+| 消费任务并解析简历 | `uv run python -m workers.resume.parser_worker` |
+| 发布候选人评分任务到 Kafka | `uv run python -m workers.candidate.publisher_worker` |
+| 消费任务并生成候选人评分 | `uv run python -m workers.candidate.scorer_worker` |
+| 接收并处理面试回信 | `uv run python -m workers.interview.reply_worker` |
 
 ## 基础资料与账号管理
 
@@ -103,7 +111,7 @@ Web 进程的简历上传、解析等请求任务使用 `RECRUITING_JOB_LIMIT` �
 
 评分消息由 PostgreSQL Outbox Worker 发布到 `candidate.score.requested.v1`，评分失败按 `KAFKA_CANDIDATE_SCORE_MAX_RETRIES` 重试，超限进入评分 DLQ。简历解析尚未完成时，评分任务延迟重试；候选人已离开待初筛阶段时标记为跳过。评分任务和当前评分结果均支持重复消息幂等处理。
 
-本次调整复用现有评分字段和索引；简历解析新增任务与 Outbox 数据库迁移。部署前停止旧进程，执行 `uv run alembic upgrade head`，再启动 API、两个简历 Worker 和邮件进程。历史投递没有保存的最高学历继续留空。
+本次调整复用现有评分字段和索引，简历解析新增任务与 Outbox 数据库迁移。部署前停止旧进程，执行 `uv run alembic upgrade head`，再按[迁移与启动](#迁移与启动)重新启动 API 和全部五个后台进程。历史投递没有保存的最高学历继续留空。
 
 简历只接收 Word（`.doc`、`.docx`）和 PDF。上传时在系统临时目录校验，Word 同步转换为 PDF，OSS 和数据库只保存 PDF 对象。解析任务写入 PostgreSQL Outbox，由独立 Worker 发布到 Kafka；解析 Worker 按页使用 PyMuPDF 提取文本层，仅对扫描页调用百炼 OCR，随后由 `RESUME_FIELD_MODEL` 结构化提取字段。Word 转换需安装 Microsoft Word 和 pywin32，或 LibreOffice；转换时限由 `DOCX_CONVERSION_TIMEOUT` 控制。
 
@@ -269,14 +277,7 @@ Word 副本名为 `原件文件名.preview.pdf`，与不可覆盖的 UUID 原件
 Python 文件使用 snake_case，先按业务模块分目录，再按具体职责命名，不重复目录已表达的业务前缀，不添加纯转发模块。
 使用现有环境执行 `uv run ruff check .` 和 `uv run ruff format --check .`；格式化使用 `uv run ruff format .`。历史数据库迁移不做批量格式化。
 
-- `workers/candidate/publisher_worker.py`：发布候选人评分 Outbox 消息。
-- `workers/candidate/scorer_worker.py`：独立消费评分 Kafka 消息，读取当前履历并生成评分建议。
 - `services/candidate/scoring.py` 集中管理岗位匹配评分提示词和结构化输出。正常评分调用主模型一次；请求失败或评分未通过校验时，在本轮时限内尝试一次备用模型。
-- `workers/resume/publisher_worker.py`：发布 PostgreSQL Outbox 中的 Kafka 简历任务。
-- `workers/resume/parser_worker.py`：独立消费 Kafka，执行 PDF 文本提取、扫描页 OCR 和字段结构化，并负责重试及 DLQ。
-- `workers/candidate/publisher_worker.py`：发布候选人评分 Outbox 消息。
-- `workers/candidate/scorer_worker.py`：读取候选人与当前简历解析结果，执行结构化评分。
 - 员工注册邀请由 `services/user/registration.py` 等待 SMTP 提交结果，`MAIL_TIMEOUT` 默认 30 秒；明确失败返回 502，提交结果不确定返回 504。SMTP 接受不等于最终送达，系统不自动重发。
-- 面试回信仍通过 `uv run python -m workers.interview.reply_worker` 独立运行。
 
 解析任务状态和当前结果保存在 PostgreSQL，不再使用 Redis 保存解析任务；重新解析会替换同一份简历的当前任务和结果，不保留历史版本。
