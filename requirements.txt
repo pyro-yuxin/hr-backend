@@ -1,0 +1,860 @@
+aiofiles==25.1.0
+    # via hr-system
+aiokafka==0.13.0
+    # via hr-system
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via hr-system
+aiosignal==1.4.0
+    # via aiohttp
+aiosmtplib==5.1.0
+    # via fastapi-mail
+alembic==1.18.4
+    # via hr-system
+alibabacloud-oss-v2==1.4.1
+    # via hr-system
+annotated-doc==0.0.4
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.7.0
+    # via
+    #   hr-system
+    #   pydantic
+async-timeout==5.0.1
+    # via aiokafka
+anyio==4.13.0
+    # via
+    #   httpx
+    #   httpx2
+    #   jupyter-server
+    #   langsmith
+    #   mcp
+    #   openai
+    #   sse-starlette
+    #   starlette
+    #   watchfiles
+appnope==0.1.4 ; sys_platform == 'darwin'
+    # via ipykernel
+argon2-cffi==25.1.0
+    # via
+    #   hr-system
+    #   jupyter-server
+argon2-cffi-bindings==25.1.0
+    # via
+    #   argon2-cffi
+    #   hr-system
+arrow==1.4.0
+    # via
+    #   hr-system
+    #   isoduration
+asgiref==3.11.1
+    # via hr-system
+asttokens==3.0.1
+    # via
+    #   hr-system
+    #   stack-data
+async-lru==2.3.0
+    # via
+    #   hr-system
+    #   jupyterlab
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   hr-system
+    #   jsonschema
+    #   referencing
+babel==2.18.0
+    # via
+    #   hr-system
+    #   jupyterlab-server
+beautifulsoup4==4.14.3
+    # via
+    #   hr-system
+    #   nbconvert
+bleach==6.3.0
+    # via
+    #   hr-system
+    #   nbconvert
+blinker==1.9.0
+    # via fastapi-mail
+certifi==2026.10.23
+    # via
+    #   httpcore
+    #   httpx
+    #   langchain-core
+    #   langchain-openai
+    #   requests
+    #   sentry-sdk
+cffi==2.0.0
+    # via
+    #   argon2-cffi-bindings
+    #   cryptography
+    #   hr-system
+    #   pyzmq
+charset-normalizer==3.4.7
+    # via
+    #   hr-system
+    #   requests
+click==8.3.3
+    # via
+    #   rich-toolkit
+    #   typer
+    #   uvicorn
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   click
+    #   ipython
+    #   loguru
+    #   tqdm
+    #   uvicorn
+comm==0.2.3
+    # via
+    #   hr-system
+    #   ipykernel
+    #   ipywidgets
+crcmod-plus==2.3.6
+    # via alibabacloud-oss-v2
+cryptography==47.0.0
+    # via
+    #   fastapi-mail
+    #   pyjwt
+debugpy==1.8.20
+    # via
+    #   hr-system
+    #   ipykernel
+decorator==5.2.1
+    # via
+    #   hr-system
+    #   ipython
+defusedxml==0.7.1
+    # via
+    #   hr-system
+    #   nbconvert
+distro==1.9.0
+    # via
+    #   hr-system
+    #   langsmith
+    #   openai
+dnspython==2.8.0
+    # via email-validator
+email-validator==2.3.0
+    # via
+    #   fastapi-mail
+    #   pydantic
+executing==2.2.1
+    # via
+    #   hr-system
+    #   stack-data
+fastapi==0.135.3
+    # via hr-system
+fastapi-cli==0.0.24
+    # via hr-system
+fastapi-cloud-cli==0.16.1
+    # via hr-system
+fastapi-mail==1.6.4
+    # via hr-system
+fastar==0.10.0
+    # via
+    #   fastapi-cloud-cli
+    #   hr-system
+fastjsonschema==2.21.2
+    # via
+    #   hr-system
+    #   nbformat
+fqdn==1.5.1
+    # via
+    #   hr-system
+    #   jsonschema
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+grandalf==0.8
+    # via hr-system
+greenlet==3.4.0
+    # via
+    #   hr-system
+    #   sqlalchemy
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.16.0 ; sys_platform != 'emscripten'
+    # via httpx2
+httptools==0.7.1
+    # via uvicorn
+httpx==0.28.1
+    # via
+    #   fastapi-cloud-cli
+    #   fastapi-mail
+    #   jupyterlab
+    #   langchain-core
+    #   langgraph-sdk
+    #   openai
+httpx2==2.16.0
+    # via
+    #   langsmith
+    #   mcp
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+    # via httpx2
+idna==3.20
+    # via
+    #   anyio
+    #   email-validator
+    #   httpx
+    #   httpx2
+    #   jsonschema
+    #   requests
+    #   yarl
+ipykernel==7.2.0
+    # via
+    #   hr-system
+    #   jupyter
+    #   jupyter-console
+    #   jupyterlab
+ipython==9.13.0
+    # via
+    #   hr-system
+    #   ipykernel
+    #   ipywidgets
+    #   jupyter-console
+ipython-pygments-lexers==1.1.1
+    # via
+    #   hr-system
+    #   ipython
+ipywidgets==8.1.8
+    # via
+    #   hr-system
+    #   jupyter
+isoduration==20.11.0
+    # via
+    #   hr-system
+    #   jsonschema
+jedi==0.19.2
+    # via
+    #   hr-system
+    #   ipython
+jinja2==3.1.6
+    # via
+    #   fastapi-mail
+    #   jupyter-server
+    #   jupyterlab
+    #   jupyterlab-server
+    #   nbconvert
+jiter==0.14.0
+    # via
+    #   hr-system
+    #   openai
+json5==0.14.0
+    # via
+    #   hr-system
+    #   jupyterlab-server
+jsonpatch==1.33
+    # via
+    #   hr-system
+    #   langchain-core
+jsonpointer==3.1.1
+    # via
+    #   hr-system
+    #   jsonpatch
+    #   jsonschema
+jsonschema==4.26.0
+    # via
+    #   hr-system
+    #   jupyter-events
+    #   jupyterlab-server
+    #   mcp
+    #   nbformat
+jsonschema-specifications==2025.9.1
+    # via
+    #   hr-system
+    #   jsonschema
+jupyter==1.1.1
+    # via hr-system
+jupyter-client==8.8.0
+    # via
+    #   hr-system
+    #   ipykernel
+    #   jupyter-console
+    #   jupyter-server
+    #   nbclient
+jupyter-console==6.6.3
+    # via
+    #   hr-system
+    #   jupyter
+jupyter-core==5.9.1
+    # via
+    #   hr-system
+    #   ipykernel
+    #   jupyter-client
+    #   jupyter-console
+    #   jupyter-server
+    #   jupyterlab
+    #   nbclient
+    #   nbconvert
+    #   nbformat
+jupyter-events==0.12.1
+    # via
+    #   hr-system
+    #   jupyter-server
+jupyter-lsp==2.3.1
+    # via
+    #   hr-system
+    #   jupyterlab
+jupyter-server==2.17.0
+    # via
+    #   hr-system
+    #   jupyter-lsp
+    #   jupyterlab
+    #   jupyterlab-server
+    #   notebook
+    #   notebook-shim
+jupyter-server-terminals==0.5.4
+    # via
+    #   hr-system
+    #   jupyter-server
+jupyterlab==4.5.6
+    # via
+    #   hr-system
+    #   jupyter
+    #   notebook
+jupyterlab-pygments==0.3.0
+    # via
+    #   hr-system
+    #   nbconvert
+jupyterlab-server==2.28.0
+    # via
+    #   hr-system
+    #   jupyterlab
+    #   notebook
+jupyterlab-widgets==3.0.16
+    # via
+    #   hr-system
+    #   ipywidgets
+langchain==1.4.9
+langchain-anthropic==1.7.12
+    # via hr-system
+langchain-core==1.8.4
+    # via
+    #   langchain
+    #   langchain-openai
+    #   langgraph
+    #   langgraph-checkpoint
+    #   langgraph-prebuilt
+    #   langgraph-sdk
+langchain-openai==1.7.4
+    # via hr-system
+langchain-protocol==0.0.22
+    # via
+    #   langchain-core
+    #   langgraph-sdk
+langgraph==1.2.20
+    # via
+    #   hr-system
+    #   langchain
+langgraph-checkpoint==4.3.1
+    # via
+    #   langgraph
+    #   langgraph-checkpoint-postgres
+    #   langgraph-prebuilt
+langgraph-checkpoint-postgres==3.2.0
+    # via hr-system
+langgraph-prebuilt==1.1.1
+    # via
+    #   hr-system
+    #   langgraph
+langgraph-sdk==0.4.13
+    # via langgraph
+langsmith==0.14.17
+    # via
+    #   hr-system
+    #   langchain-core
+lark==1.3.1
+    # via
+    #   hr-system
+    #   rfc3987-syntax
+loguru==0.7.3
+    # via hr-system
+mako==1.3.11
+    # via
+    #   alembic
+    #   hr-system
+markdown-it-py==4.2.0
+    # via rich
+markupsafe==3.0.3
+    # via
+    #   jinja2
+    #   mako
+    #   nbconvert
+matplotlib-inline==0.2.1
+    # via
+    #   hr-system
+    #   ipykernel
+    #   ipython
+mcp==2.3.0
+    # via hr-system
+mcp-types==2.3.0
+    # via mcp
+mdurl==0.1.2
+    # via markdown-it-py
+mistune==3.2.0
+    # via
+    #   hr-system
+    #   nbconvert
+multidict==7.2.1
+    # via
+    #   aiohttp
+    #   yarl
+nbclient==0.10.4
+    # via
+    #   hr-system
+    #   nbconvert
+nbconvert==7.17.1
+    # via
+    #   hr-system
+    #   jupyter
+    #   jupyter-server
+nbformat==5.10.4
+    # via
+    #   hr-system
+    #   jupyter-server
+    #   nbclient
+    #   nbconvert
+nest-asyncio==1.6.0
+    # via
+    #   hr-system
+    #   ipykernel
+notebook==7.5.5
+    # via
+    #   hr-system
+    #   jupyter
+notebook-shim==0.2.4
+    # via
+    #   hr-system
+    #   jupyterlab
+    #   notebook
+olefile==0.47
+    # via hr-system
+openai==2.54.0
+    # via
+    #   hr-system
+    #   langchain-openai
+opentelemetry-api==1.45.2
+    # via mcp
+orjson==3.11.8
+    # via
+    #   hr-system
+    #   langgraph-checkpoint-postgres
+    #   langgraph-sdk
+    #   langsmith
+ormsgpack==1.12.2
+    # via
+    #   hr-system
+    #   langgraph-checkpoint
+packaging==26.1
+    # via
+    #   hr-system
+    #   ipykernel
+    #   jupyter-events
+    #   jupyter-server
+    #   jupyterlab
+    #   jupyterlab-server
+    #   langchain-core
+    #   langsmith
+    #   nbconvert
+pandocfilters==1.5.1
+    # via
+    #   hr-system
+    #   nbconvert
+parso==0.8.6
+    # via
+    #   hr-system
+    #   jedi
+pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
+    # via ipython
+pillow==12.2.0
+    # via hr-system
+platformdirs==4.9.6
+    # via
+    #   hr-system
+    #   jupyter-core
+prometheus-client==0.25.0
+    # via
+    #   hr-system
+    #   jupyter-server
+prompt-toolkit==3.0.52
+    # via
+    #   hr-system
+    #   ipython
+    #   jupyter-console
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+psutil==7.2.2
+    # via
+    #   hr-system
+    #   ipykernel
+    #   ipython
+psycopg==3.3.3
+    # via
+    #   hr-system
+    #   langgraph-checkpoint-postgres
+psycopg-binary==3.3.3
+    # via hr-system
+psycopg-pool==3.3.0
+    # via
+    #   hr-system
+    #   langgraph-checkpoint-postgres
+ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_platform != 'win32')
+    # via
+    #   pexpect
+    #   terminado
+pure-eval==0.2.3
+    # via
+    #   hr-system
+    #   stack-data
+pwdlib==0.3.0
+    # via hr-system
+pycparser==3.0
+    # via
+    #   cffi
+    #   hr-system
+pycryptodome==4.3.0
+    # via alibabacloud-oss-v2
+pydantic==2.13.0
+    # via
+    #   fastapi
+    #   fastapi-cloud-cli
+    #   fastapi-mail
+    #   hr-system
+    #   langchain
+    #   langchain-core
+    #   langgraph
+    #   langsmith
+    #   mcp
+    #   mcp-types
+    #   openai
+    #   pydantic-extra-types
+    #   pydantic-settings
+pydantic-core==2.46.0
+    # via
+    #   hr-system
+    #   pydantic
+pydantic-extra-types==2.11.2
+    # via hr-system
+pydantic-settings==2.13.1
+    # via
+    #   fastapi-mail
+    #   hr-system
+pygments==2.20.0
+    # via
+    #   ipython
+    #   ipython-pygments-lexers
+    #   jupyter-console
+    #   nbconvert
+    #   rich
+pyjwt==2.12.1
+    # via
+    #   hr-system
+    #   mcp
+pymupdf==1.27.2.3
+    # via hr-system
+pyparsing==3.3.2
+    # via
+    #   grandalf
+    #   hr-system
+python-dateutil==2.9.0.post0
+    # via
+    #   arrow
+    #   hr-system
+    #   jupyter-client
+python-dotenv==1.2.2
+    # via
+    #   hr-system
+    #   pydantic-settings
+    #   uvicorn
+python-json-logger==4.1.0
+    # via
+    #   hr-system
+    #   jupyter-events
+python-multipart==0.0.27
+    # via
+    #   hr-system
+    #   mcp
+pywin32==311 ; sys_platform == 'win32'
+    # via
+    #   hr-system
+    #   mcp
+pywinpty==3.0.3 ; os_name == 'nt' or sys_platform == 'win32'
+    # via
+    #   hr-system
+    #   jupyter-server
+    #   jupyter-server-terminals
+    #   terminado
+pyyaml==6.0.3
+    # via
+    #   jupyter-events
+    #   langchain-core
+    #   uvicorn
+pyzmq==27.1.0
+    # via
+    #   hr-system
+    #   ipykernel
+    #   jupyter-client
+    #   jupyter-console
+    #   jupyter-server
+redis==7.4.0
+    # via hr-system
+referencing==0.37.0
+    # via
+    #   hr-system
+    #   jsonschema
+    #   jsonschema-specifications
+    #   jupyter-events
+regex==2026.4.4
+    # via
+    #   fastapi-mail
+    #   hr-system
+    #   tiktoken
+requests==2.33.1
+    # via
+    #   alibabacloud-oss-v2
+    #   hr-system
+    #   jupyterlab-server
+    #   langsmith
+    #   requests-toolbelt
+    #   tiktoken
+requests-toolbelt==1.0.0
+    # via
+    #   hr-system
+    #   langsmith
+rfc3339-validator==0.1.4
+    # via
+    #   hr-system
+    #   jsonschema
+    #   jupyter-events
+rfc3986-validator==0.1.1
+    # via
+    #   hr-system
+    #   jsonschema
+    #   jupyter-events
+rfc3987-syntax==1.1.0
+    # via
+    #   hr-system
+    #   jsonschema
+rich==15.0.0
+    # via
+    #   rich-toolkit
+    #   typer
+rich-toolkit==0.19.7
+    # via
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+rignore==0.7.6
+    # via
+    #   fastapi-cloud-cli
+    #   hr-system
+rpds-py==0.30.0
+    # via
+    #   hr-system
+    #   jsonschema
+    #   referencing
+send2trash==2.1.0
+    # via
+    #   hr-system
+    #   jupyter-server
+sentry-sdk==2.57.0
+    # via
+    #   fastapi-cloud-cli
+    #   hr-system
+setuptools==82.0.1
+    # via
+    #   hr-system
+    #   jupyterlab
+shellingham==1.5.4
+    # via typer
+shortuuid==1.0.13
+    # via hr-system
+six==1.17.0
+    # via
+    #   hr-system
+    #   python-dateutil
+    #   rfc3339-validator
+sniffio==1.3.1
+    # via
+    #   langsmith
+    #   openai
+soupsieve==2.8.3
+    # via
+    #   beautifulsoup4
+    #   hr-system
+sqlalchemy==2.0.49
+    # via
+    #   alembic
+    #   hr-system
+sse-starlette==3.6.0
+    # via mcp
+stack-data==0.6.3
+    # via
+    #   hr-system
+    #   ipython
+starlette==1.0.0
+    # via
+    #   fastapi
+    #   fastapi-mail
+    #   mcp
+    #   sse-starlette
+tenacity==9.1.4
+    # via
+    #   hr-system
+    #   langchain-core
+terminado==0.18.1
+    # via
+    #   hr-system
+    #   jupyter-server
+    #   jupyter-server-terminals
+tiktoken==0.12.0
+    # via
+    #   hr-system
+    #   langchain-openai
+tinycss2==1.4.0
+    # via
+    #   bleach
+    #   hr-system
+tornado==6.5.5
+    # via
+    #   hr-system
+    #   ipykernel
+    #   jupyter-client
+    #   jupyter-server
+    #   jupyterlab
+    #   notebook
+    #   terminado
+tqdm==4.67.3
+    # via
+    #   hr-system
+    #   openai
+traitlets==5.14.3
+    # via
+    #   hr-system
+    #   ipykernel
+    #   ipython
+    #   ipywidgets
+    #   jupyter-client
+    #   jupyter-console
+    #   jupyter-core
+    #   jupyter-events
+    #   jupyter-server
+    #   jupyterlab
+    #   matplotlib-inline
+    #   nbclient
+    #   nbconvert
+    #   nbformat
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.25.1
+    # via
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+typing-extensions==4.15.0
+    # via
+    #   alembic
+    #   beautifulsoup4
+    #   fastapi
+    #   fastapi-mail
+    #   langchain-core
+    #   langchain-protocol
+    #   langsmith
+    #   mcp
+    #   mcp-types
+    #   openai
+    #   opentelemetry-api
+    #   psycopg-pool
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-extra-types
+    #   rich-toolkit
+    #   sqlalchemy
+    #   typing-inspection
+typing-inspection==0.4.2
+    # via
+    #   fastapi
+    #   hr-system
+    #   mcp
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.1
+    # via
+    #   arrow
+    #   hr-system
+    #   psycopg
+uri-template==1.3.0
+    # via
+    #   hr-system
+    #   jsonschema
+urllib3==2.6.3
+    # via
+    #   hr-system
+    #   requests
+    #   sentry-sdk
+uuid-utils==0.14.1
+    # via
+    #   hr-system
+    #   langchain-core
+    #   langsmith
+uvicorn==0.46.0
+    # via
+    #   fastapi-cli
+    #   fastapi-cloud-cli
+    #   mcp
+uvloop==0.22.1 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'
+    # via uvicorn
+watchfiles==1.1.1
+    # via uvicorn
+wcwidth==0.6.0
+    # via
+    #   hr-system
+    #   prompt-toolkit
+webcolors==25.10.0
+    # via
+    #   hr-system
+    #   jsonschema
+webencodings==0.5.1
+    # via
+    #   bleach
+    #   hr-system
+    #   tinycss2
+websocket-client==1.9.0
+    # via
+    #   hr-system
+    #   jupyter-server
+websockets==16.0
+    # via
+    #   langgraph-sdk
+    #   langsmith
+    #   uvicorn
+widgetsnbextension==4.0.15
+    # via
+    #   hr-system
+    #   ipywidgets
+win32-setctime==1.2.0 ; sys_platform == 'win32'
+    # via loguru
+xxhash==3.6.0
+    # via
+    #   hr-system
+    #   langgraph
+    #   langsmith
+yarl==1.25.1
+    # via aiohttp
+zstandard==0.25.0
+    # via
+    #   hr-system
+    #   langsmith

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" style="color-scheme: dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>面试流程 Walkthrough</title>
+  <style>
+    :root { color-scheme: dark; --bg:#000; --panel:#111; --panel2:#181224; --text:#f5f3ff; --muted:#aaa1bd; --purple:#8b5cf6; --purple2:#c4b5fd; --line:#302345; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1450px; margin:0 auto; padding:32px 24px 56px; }
+    h1 { margin:0 0 4px; font-size:30px; } h2 { font-size:20px; margin:0 0 12px; }
+    .sub { color:var(--muted); margin-bottom:22px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:16px 0; }
+    .summary { border-left:4px solid var(--purple); background:linear-gradient(135deg,#171024,#0d0d0d); }
+    .layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr); gap:16px; align-items:start; }
+    #diagram { min-height:520px; overflow:auto; }
+    .mermaid { background:#080808; border-radius:10px; padding:12px; }
+    .detail { position:sticky; top:16px; }
+    .detail-title { color:var(--purple2); font-size:20px; font-weight:700; }
+    .path { color:var(--muted); font-family:ui-monospace,monospace; font-size:12px; margin:8px 0 14px; white-space:pre-wrap; }
+    pre { overflow:auto; margin:12px 0 0; padding:12px; border-radius:8px; background:#08060d; border:1px solid #241a36; color:#e9ddff; font-size:12px; }
+    .legend { display:flex; flex-wrap:wrap; gap:10px 18px; color:var(--muted); font-size:13px; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+    .note { color:var(--muted); font-size:13px; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } .detail { position:static; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>面试流程与状态机</h1>
+  <div class="sub">从 HR 初筛确认、面试邀约，到候选人回信、钉钉日程和面试结果。</div>
+  <section class="card summary">
+    <strong>TL;DR：</strong>面试流程以“每份岗位投递一条面试记录”为核心。外部邮件和钉钉日历都在事务外调用，数据库先保存阶段和版本，再根据明确成功、明确拒绝或结果不确定分别处理，避免重复预约和重复发信。候选人回信由独立邮件 Worker 收件、校验后交给 Agent，Agent 只能通过受控工具推进流程。
+  </section>
+  <div class="layout">
+    <section class="card" id="diagram">
+      <h2>点击节点查看实现</h2>
+      <div class="mermaid">
+flowchart TD
+  subgraph A[HR 与投递状态]
+    screening[HR 确认初筛]
+    proposal[创建面试邀约]
+    status[投递状态机]
+  end
+  subgraph B[候选人沟通]
+    inbox[邮件 Worker 收件]
+    validate[回信校验与排队]
+    agent[面试回信 Agent]
+  end
+  subgraph C[外部执行与恢复]
+    slots[查询面试官空闲]
+    calendar[创建钉钉日程]
+    notify[发送确认邮件]
+    recovery[人工核对与取消恢复]
+  end
+  screening -->|通过后发送建议时间| proposal
+  proposal -->|保存邀约版本| validate
+  inbox -->|登记新邮件| validate
+  validate -->|核对投递、发件人、邀约版本| agent
+  agent -->|接受或新时间| slots
+  agent -->|明确拒绝| status
+  slots -->|可约时段| proposal
+  proposal -->|确认候选人接受| calendar
+  calendar -->|成功后| notify
+  notify -->|成功| status
+  status -->|待面试/面试结果| recovery
+  calendar -.->|超时或结果不确定| recovery
+  notify -.->|送达不确定| recovery
+  recovery -->|核对、重试或取消| status
+  click screening nodeClick "查看详情"
+  click proposal nodeClick "查看详情"
+  click inbox nodeClick "查看详情"
+  click validate nodeClick "查看详情"
+  click agent nodeClick "查看详情"
+  click slots nodeClick "查看详情"
+  click calendar nodeClick "查看详情"
+  click notify nodeClick "查看详情"
+  click status nodeClick "查看详情"
+  click recovery nodeClick "查看详情"
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#8b5cf6"></i>业务节点</span>
+        <span><i class="dot" style="background:#c4b5fd"></i>外部/异步流程</span>
+        <span>实线：正常推进　虚线：不确定结果进入人工恢复</span>
+      </div>
+    </section>
+    <aside class="card detail">
+      <div class="detail-title" id="title">面试流程总览</div>
+      <div class="path" id="path">点击左侧任意节点</div>
+      <div id="description">这里展示该节点的职责、数据边界和关键实现。</div>
+      <pre id="code">// 选择节点后显示关键代码片段</pre>
+    </aside>
+  </div>
+  <section class="card">
+    <h2>关键状态</h2>
+    <div class="note">
+      投递状态：已投递 → 初筛通过 → 待面试 → 面试通过/面试未通过；也可进入拒绝面试或已拒绝。<br>
+      排期状态：creating_calendar → notify_pending → notifying → notified；异常会进入 calendar_failed、notify_uncertain、cancel_pending、cancelling、cancel_manual 或 cancelled。<br>
+      邀约发送结果：sending、sent、rejected、uncertain。每次邀约按 candidate_id + version 保留版本，邮件 Message-ID 用于关联回信。
+    </div>
+  </section>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const data = {
+    screening: { title:"HR 确认初筛", files:["services/candidate/screening.py", "router/candidate/routes.py"], description:"HR 或管理员确认初筛通过后，系统先校验权限、投递状态、面试官和建议时间，再查询面试官未来七天的可用时段。初筛结果先落库，外部邮件发送失败不会回滚这个业务事实。", code:`if previous != CandidateStatusEnum.SCREENING_PASSED:\n    await CandidateService.update_status(...SCREENING_PASSED)` },
+    proposal: { title:"面试邀约版本", files:["workers/interview/services/interview_service.py", "models/interview/model.py"], description:"发送协商邀约前，在投递锁内生成单调递增的 InterviewProposal。相同投递、相同时间、相同面试官的有效邀约不会重复发送。", code:`proposal = InterviewProposal(\n    candidate_id=candidate.id, version=last.version + 1,\n    delivery=InterviewProposalDeliveryEnum.SENDING)` },
+    inbox: { title:"邮件 Worker 收件", files:["workers/interview/reply_worker.py", "services/interview/replies.py"], description:"独立邮件进程持有邮箱锁，轮询 IMAP，按 UID 批量读取主题、发件人、正文和 In-Reply-To，并把结果写入 mail_replies。", code:`batch = [(uid, await read_reply(uid, imap))\n          for uid in uids[:batch_limit]]\nawait queue.register(validity, batch)` },
+    validate: { title:"回信校验与队列", files:["services/interview/replies.py", "services/interview/reply_queue.py"], description:"系统先核对投递存在、发件人邮箱、招聘阶段、当前面试官以及最新邀约的 Message-ID/版本。通过后才允许 Agent 处理；同一投递的回信保持顺序。", code:`if latest and latest.delivery == SENT and\n   versions == {str(latest.version)}:\n    linked = ReplyProposal(...)` },
+    agent: { title:"面试回信 Agent", files:["workers/interview/agents/reply_agent.py", "workers/interview/agents/reply_tools.py"], description:"Agent 只处理已验证的候选人回信，理解接受、改期或拒绝意图，并通过受控工具查询空闲时间、发送新邀约、确认预约或记录拒面。邮件正文不能提供权限或工具指令。", code:`tools=[get_interviewer_available_slot,\n       send_interview_email, confirm_interview_time,\n       refuse_interview, get_current_time]` },
+    slots: { title:"查询可约时段", files:["workers/interview/services/interview_service.py", "repositories/interview/repository.py"], description:"读取面试官钉钉日历，并合并数据库中已有预约，计算未来七天的空闲一小时窗口。钉钉授权通过 Redis 缓存和锁刷新。", code:`events = await self._calendar.get_calendar_list(...)\nbusy = self.busy_times(events) + local_appointments\nreturn self.find_available_slot(busy, start_date=start)` },
+    calendar: { title:"创建钉钉日程", files:["workers/interview/services/interview_service.py"], description:"先锁定岗位、面试官和投递，保存 creating_calendar，再调用钉钉创建事件。明确失败进入 calendar_failed；超时或 5xx 可能已经创建，只保留状态等待人工核对。", code:`existing.scheduling_status = CREATING_CALENDAR\nevent = await self._calendar.create_calendar(...)\nawait self._advance(..., NOTIFY_PENDING, created_event=(union_id, event_id))` },
+    notify: { title:"确认邮件", files:["workers/interview/services/interview_service.py", "utils/email/interview_mail_util.py"], description:"日程创建成功后，系统认领 notify_pending → notifying，再发送确认邮件。SMTP 明确拒绝可重试；未知异常进入 notify_uncertain，禁止盲目重发。", code:`await send_application_email(candidate, subject, body)\ntarget = NOTIFIED  # 成功\n# 异常未知结果 => NOTIFY_UNCERTAIN` },
+    status: { title:"投递状态与面试反馈", files:["services/candidate/service.py", "router/candidate/routes.py", "models/candidate/model.py"], description:"候选人状态和面试自动化状态分开维护。实际面试官才能填写面试通过/未通过并提交评价；HR 负责招聘阶段和拒面处理。", code:`_INTERVIEW_OUTCOMES = {\n  INTERVIEW_PASSED: InterviewResultEnum.PASSED,\n  INTERVIEW_REJECTED: InterviewResultEnum.FAILED\n}` },
+    recovery: { title:"人工恢复与取消", files:["workers/interview/services/interview_service.py", "router/candidate/routes.py"], description:"通知送达不确定时，HR 必须先核对发件箱再登记已送达或未送达。拒面后按保存的 calendar_owner_id 和 calendar_event_id 取消原日程；缺少标识则转人工取消。", code:`if command.action == "verified_delivered":\n    interview.scheduling_status = NOTIFIED\nelse:\n    interview.scheduling_status = NOTIFY_PENDING` }
+  };
+  const show = id => { const d=data[id]; if(!d)return; document.querySelector('#title').textContent=d.title; document.querySelector('#path').textContent=d.files.join('\n'); document.querySelector('#description').textContent=d.description; document.querySelector('#code').textContent=d.code; };
+  window.nodeClick = id => show(id);
+  mermaid.initialize({ startOnLoad:false, theme:"dark", securityLevel:"loose", flowchart:{ curve:"basis", htmlLabels:true } });
+  await mermaid.run({ querySelector: ".mermaid" });
+  document.querySelectorAll('#diagram .node').forEach(node => { node.style.cursor='pointer'; node.addEventListener('click', () => show(node.id.split('-')[0])); });
+</script>
+</body>
+</html>
